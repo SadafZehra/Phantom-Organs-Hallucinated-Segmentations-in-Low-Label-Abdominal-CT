@@ -48,7 +48,7 @@ Confidence intervals are 95% bootstrap intervals over the 10 test patients (seed
 | 31 | plain | 0.932 [0.908, 0.952] | 3.8% [1.4, 6.8] | 1.23 [0.53, 2.23] | 5.4% [2.6, 9.1] |
 | 31 | gated | 0.934 [0.913, 0.951] | 2.2% [0.5, 4.7] | 0.80 [0.27, 1.57] | 7.8% [4.0, 11.8] |
 
-![Dice, hallucination rate and phantom components against the number of labelled scans](figures/dice_vs_hallucination.png)
+![Dice, hallucination rate and phantom components against the number of labelled scans](dice_vs_hallucination.png)
 
 ### Effect of the presence gate (gated minus plain, paired per patient)
 
@@ -72,7 +72,7 @@ Confidence intervals are 95% bootstrap intervals over the 10 test patients (seed
 
 Organ-free slices from one test patient where the 2-scan model drew a spleen. The red outline is the predicted mask; the bottom row shows the mean probability. The presence head gave these slices a probability of 0.00, so the gate removes them.
 
-![Phantom spleen masks on organ-free slices](figures/phantom_examples.png)
+![Phantom spleen masks on organ-free slices](phantom_examples.png)
 
 ## Findings
 
@@ -89,19 +89,7 @@ Organ-free slices from one test patient where the 2-scan model drew a spleen. Th
 * MC dropout is one of several uncertainty methods; ensembles or test-time augmentation were not tested.
 * The gate threshold (0.5) was fixed in advance and not tuned.
 
-## How to run
 
-Open `Phantom_Organs_CT_Segmentation_Hallucination.ipynb` in Google Colab, select a T4 GPU and run all cells. The notebook downloads the dataset (about 1.5 GB, no login needed), runs all 12 experiments (about 3 minutes each on a T4) and writes the tables, figures and `results.md`. Results are saved after every run, so the experiment cell can be re-run after a disconnect and it will continue where it stopped.
-
-```
-├── Phantom_Organs_CT_Segmentation_Hallucination.ipynb
-├── README.md
-└── figures/
-    ├── dice_vs_hallucination.png
-    └── phantom_examples.png
-```
-
-**Tools:** Python, PyTorch, NiBabel, SciPy, scikit-learn, Matplotlib
 
 ## Dataset citation
 
